@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="تعلم البرمجة - HTML, CSS, JavaScript">
+<title>CodeVerse — عالم البرمجة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --bg2: #0a0f1e;
+    --bg3: #0f1629;
+    --html: #e34f26;
+    --css: #1572b6;
+    --js: #f0db4f;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: screen;
+  }
+  #cursor-trail {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(0,212,255,0.4);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+  }
+
+  /* Stars background */
+  #stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.3); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5,8,16,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Fira Code', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -1px;
+  }
+  .logo span { color: var(--js); }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+  }
+  nav ul a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav ul a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; right: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  nav ul a:hover { color: var(--text); }
+  nav ul a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 120px 40px 80px;
+  }
+  .hero-content { max-width: 900px; }
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--accent);
+    font-family: 'Fira Code', monospace;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero h1 .line1 { display: block; color: var(--text); }
+  .hero h1 .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--html), var(--accent2), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 20px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 48px;
+    font-weight: 400;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+  .btn-primary {
+    padding: 16px 40px;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(0,212,255,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 50px rgba(0,212,255,0.5);
+  }
+  .btn-outline {
+    padding: 16px 40px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  /* Floating code blocks in hero */
+  .code-float {
+    position: absolute;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    opacity: 0.15;
+    animation: float var(--d, 8s) ease-in-out infinite;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px) rotate(var(--r,0deg)); }
+    50% { transform: translateY(-20px) rotate(var(--r,0deg)); }
+  }
+
+  /* STATS */
+  .stats {
+    position: relative;
+    z-index: 1;
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat {
+    background: var(--bg2);
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 56px;
+    font-weight: 900;
+    font-family: 'Fira Code', monospace;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+  .stat-label {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 120px 60px;
+  }
+  .section-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.8;
+  }
+
+  /* LANGUAGE CARDS */
+  .langs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 80px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .lang-card {
+    background: var(--bg2);
+    padding: 60px 50px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: pointer;
+  }
+  .lang-card:hover { background: var(--bg3); }
+  .lang-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100%; height: 3px;
+    background: var(--c);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+  }
+  .lang-card:hover::before { transform: scaleX(1); }
+  .lang-icon {
+    width: 80px; height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    background: var(--c);
+    margin-bottom: 32px;
+    transition: transform 0.4s;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .lang-card:hover .lang-icon { transform: scale(1.1) rotate(-5deg); }
+  .lang-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--c);
+  }
+  .lang-card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .lang-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    padding: 4px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: 'Fira Code', monospace;
+    color: var(--muted);
+  }
+  .lang-num {
+    position: absolute;
+    bottom: 40px;
+    left: 50px;
+    font-family: 'Fira Code', monospace;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* INFO SECTIONS per language */
+  .info-block {
+    margin-top: 100px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .info-header {
+    padding: 48px 60px;
+    background: var(--bg2);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .info-header-text h2 { font-size: 32px; font-weight: 900; }
+  .info-header-text p { color: var(--muted); font-size: 16px; margin-top: 6px; }
+  .info-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--border);
+  }
+  .info-item {
+    background: var(--bg);
+    padding: 40px 48px;
+    position: relative;
+  }
+  .info-item::before {
+    content: attr(data-num);
+    font-family: 'Fira Code', monospace;
+    font-size: 64px;
+    font-weight: 900;
+    position: absolute;
+    top: 16px;
+    left: 36px;
+    opacity: 0.06;
+    line-height: 1;
+  }
+  .info-item h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .info-item p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  /* CODE DEMO */
+  .code-demo {
+    margin-top: 2px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .code-demo-header {
+    padding: 16px 24px;
+    background: var(--bg2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #28c840; }
+  .code-file { font-family: 'Fira Code', monospace; font-size: 13px; color: var(--muted); margin-right: 12px; }
+  pre {
+    padding: 32px 48px;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-x: auto;
+    color: #abb2bf;
+  }
+  .kw { color: #c678dd; }
+  .tag-c { color: #e06c75; }
+  .attr { color: #d19a66; }
+  .str { color: #98c379; }
+  .cm { color: #5c6370; font-style: italic; }
+  .fn { color: #61afef; }
+  .num { color: #d19a66; }
+  .sel { color: #e06c75; }
+  .prop { color: #56b6c2; }
+  .val { color: #98c379; }
+
+  /* IMAGE GALLERY */
+  .gallery {
+    background: var(--bg2);
+    padding: 120px 60px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 3px;
+    margin-top: 60px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg3);
+    cursor: pointer;
+  }
+  .gallery-item:first-child { grid-row: span 2; }
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+  .gallery-item:hover .gallery-img { transform: scale(1.08); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(5,8,16,0.9) 0%, transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span {
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+  }
+  /* Placeholder images using CSS art */
+  .img-html {
+    background: linear-gradient(135deg, #1a0a05, #3d1810);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--html);
+    opacity: 0.5;
+  }
+  .img-css {
+    background: linear-gradient(135deg, #05101a, #103050);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--css);
+    opacity: 0.5;
+  }
+  .img-js {
+    background: linear-gradient(135deg, #1a1505, #3d3210);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--js);
+    opacity: 0.5;
+  }
+  .img-web {
+    background: linear-gradient(135deg, #050a1a, #102040);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    opacity: 0.5;
+  }
+  .img-code {
+    background: linear-gradient(135deg, #0a051a, #201040);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    opacity: 0.5;
+  }
+
+  /* TIMELINE */
+  .timeline { padding: 120px 60px; position: relative; z-index: 1; }
+  .timeline-line {
+    position: absolute;
+    right: calc(50% - 1px);
+    top: 200px;
+    bottom: 80px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  }
+  .timeline-items { max-width: 900px; margin: 80px auto 0; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    margin-bottom: 60px;
+    align-items: center;
+  }
+  .tl-item:nth-child(even) .tl-left { order: 3; text-align: right; padding-right: 0; padding-left: 40px; }
+  .tl-item:nth-child(even) .tl-right { order: 1; text-align: left; padding-left: 0; padding-right: 40px; }
+  .tl-left, .tl-right { padding: 0 40px; }
+  .tl-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin: 0 auto;
+    box-shadow: 0 0 20px var(--accent);
+    position: relative;
+    z-index: 1;
+  }
+  .tl-year {
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .tl-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .tl-desc { color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+  /* TIPS SECTION */
+  .tips { background: var(--bg2); padding: 120px 60px; position: relative; z-index: 1; }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .tip-card {
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--bg);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .tip-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: radial-gradient(circle at 50% 0%, var(--glow, rgba(0,212,255,0.08)), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .tip-card:hover::before { opacity: 1; }
+  .tip-card:hover { border-color: rgba(0,212,255,0.2); transform: translateY(-6px); }
+  .tip-emoji { font-size: 40px; margin-bottom: 20px; display: block; }
+  .tip-card h4 { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+  .tip-card p { color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+  /* QUIZ */
+  .quiz-section { padding: 120px 60px; position: relative; z-index: 1; }
+  .quiz-box {
+    max-width: 800px;
+    margin: 60px auto 0;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--bg2);
+  }
+  .quiz-header {
+    padding: 40px 48px;
+    background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(124,58,237,0.1));
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .quiz-header h3 { font-size: 24px; font-weight: 800; }
+  .quiz-progress {
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .quiz-body { padding: 48px; }
+  .quiz-q { font-size: 20px; font-weight: 700; margin-bottom: 32px; line-height: 1.5; }
+  .quiz-opts { display: grid; gap: 12px; }
+  .quiz-opt {
+    padding: 18px 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Cairo', sans-serif;
+    text-align: right;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+  .quiz-opt:hover { border-color: var(--accent); background: rgba(0,212,255,0.05); }
+  .quiz-opt.correct { border-color: #10b981; background: rgba(16,185,129,0.1); color: #10b981; }
+  .quiz-opt.wrong { border-color: #ef4444; background: rgba(239,68,68,0.1); color: #ef4444; }
+  .quiz-feedback {
+    margin-top: 20px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(16,185,129,0.1); border: 1px solid #10b981; color: #10b981; }
+  .quiz-feedback.fail { background: rgba(239,68,68,0.1); border: 1px solid #ef4444; color: #ef4444; }
+  .quiz-next {
+    display: none;
+    margin-top: 24px;
+    padding: 14px 32px;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .quiz-next:hover { opacity: 0.85; transform: scale(1.02); }
+  .quiz-score { font-family: 'Fira Code', monospace; color: var(--js); font-size: 14px; margin-top: 16px; display: none; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,8,16,0.92);
+    backdrop-filter: blur(16px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal {
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--bg2);
+    border: 1px solid var(--modal-color, rgba(255,255,255,0.1));
+    border-radius: 28px;
+    transform: translateY(40px) scale(0.97);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--modal-color, #444) transparent;
+  }
+  .modal-overlay.open .modal {
+    transform: translateY(0) scale(1);
+  }
+  .modal-hero {
+    padding: 56px 56px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .modal-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top right, var(--modal-glow, rgba(0,212,255,0.12)), transparent 70%);
+    pointer-events: none;
+  }
+  .modal-close {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    line-height: 1;
+  }
+  .modal-close:hover { border-color: var(--modal-color); color: var(--modal-color); transform: rotate(90deg); }
+  .modal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    border-radius: 100px;
+    border: 1px solid var(--modal-color, rgba(255,255,255,0.2));
+    background: rgba(255,255,255,0.04);
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    color: var(--modal-color);
+    margin-bottom: 20px;
+  }
+  .modal-badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--modal-color);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+  .modal-title {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 16px;
+    color: var(--modal-color);
+  }
+  .modal-subtitle { color: var(--muted); font-size: 18px; line-height: 1.7; max-width: 600px; }
+  .modal-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .modal-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .modal-meta-label { font-size: 12px; color: var(--muted); font-family: 'Fira Code', monospace; letter-spacing: 1px; }
+  .modal-meta-val { font-size: 16px; font-weight: 700; color: var(--modal-color); }
+
+  .modal-body { padding: 48px 56px; }
+
+  .modal-section { margin-bottom: 48px; }
+  .modal-section-title {
+    font-size: 13px;
+    font-family: 'Fira Code', monospace;
+    color: var(--modal-color);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .modal-fact {
+    padding: 24px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: border-color 0.3s;
+  }
+  .modal-fact:hover { border-color: var(--modal-color); }
+  .modal-fact-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .modal-fact h5 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .modal-fact p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .modal-tags-section { display: flex; flex-wrap: wrap; gap: 10px; }
+  .modal-tag {
+    padding: 8px 18px;
+    border: 1px solid var(--modal-color);
+    border-radius: 100px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    color: var(--modal-color);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.3s;
+  }
+  .modal-tag:hover { background: var(--modal-color); color: var(--bg); }
+
+  .modal-code-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .modal-code-header {
+    padding: 14px 20px;
+    background: var(--bg2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-code-file { font-family: 'Fira Code', monospace; font-size: 13px; color: var(--muted); margin-right: 10px; }
+  .modal-code-wrap pre { padding: 28px; font-size: 13px; line-height: 1.9; overflow-x: auto; }
+
+  .modal-tips-list { display: grid; gap: 12px; }
+  .modal-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .modal-tip-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--modal-color);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .modal-tip p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 80px 60px 40px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Fira Code', monospace;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .footer-logo span { color: var(--js); }
+  footer p { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 500px; margin: 0 auto 40px; }
+  .footer-links { display: flex; gap: 32px; justify-content: center; margin-bottom: 60px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-copy { font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 40px; font-family: 'Fira Code', monospace; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav ul { gap: 20px; }
+    section, .gallery, .tips, .timeline, .quiz-section { padding: 80px 24px; }
+    .stats { grid-template-columns: repeat(2, 1fr); padding: 60px 24px; }
+    .langs-grid, .info-body { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+    .tl-item { grid-template-columns: 1fr; gap: 16px; }
+    .tl-dot { display: none; }
+    .tl-item:nth-child(even) .tl-left { order: unset; padding: 0; }
+    .tl-item:nth-child(even) .tl-right { order: unset; padding: 0; }
+    .timeline-line { display: none; }
+    .hero h1 { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Code<span>Verse</span></div>
+  <ul>
+    <li><a href="#langs">اللغات</a></li>
+    <li><a href="#gallery">معرض</a></li>
+    <li><a href="#timeline">التاريخ</a></li>
+    <li><a href="#tips">نصائح</a></li>
+    <li><a href="#quiz">اختبر نفسك</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Floating code snippets -->
+  <div class="code-float" style="top:15%;right:5%;--d:7s;--r:-8deg;color:#e34f26">&#60;div class="hero"&#62;</div>
+  <div class="code-float" style="top:25%;left:3%;--d:9s;--r:5deg;color:#1572b6">.container { display: flex; }</div>
+  <div class="code-float" style="bottom:30%;right:8%;--d:6s;--r:-3deg;color:#f0db4f">const app = () => { }</div>
+  <div class="code-float" style="bottom:20%;left:5%;--d:11s;--r:7deg;color:#00d4ff">&#60;meta name="viewport"&#62;</div>
+  <div class="code-float" style="top:40%;right:2%;--d:8s;color:#7c3aed">function animate() {}</div>
+
+  <div class="hero-content">
+    <div class="hero-badge">// مرحباً بك في عالم البرمجة</div>
+    <h1>
+      <span class="line1">تعلّم</span>
+      <span class="line2">البرمجة</span>
+    </h1>
+    <p>اكتشف أسرار HTML وCSS وJavaScript — ثلاث لغات تبني بها كل ما تراه على الإنترنت. من الصفر حتى الاحترافية.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('langs').scrollIntoView({behavior:'smooth'})">ابدأ التعلم</button>
+      <button class="btn-outline" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">اختبر مستواك</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal">
+    <span class="stat-num" data-target="3">0</span>
+    <span class="stat-label">لغات برمجة أساسية</span>
+  </div>
+  <div class="stat reveal">
+    <span class="stat-num" data-target="98">0</span>
+    <span class="stat-label">% من المواقع تستخدم JS</span>
+  </div>
+  <div class="stat reveal">
+    <span class="stat-num" data-target="5">0</span>
+    <span class="stat-label">مليار موقع على الإنترنت</span>
+  </div>
+  <div class="stat reveal">
+    <span class="stat-num" data-target="30">0</span>
+    <span class="stat-label">سنة عمر HTML</span>
+  </div>
+</div>
+
+<!-- LANGUAGES -->
+<section id="langs">
+  <span class="section-label reveal">// اللغات الثلاث</span>
+  <h2 class="section-title reveal">ثلاث لغات،<br>عالم لا نهاية له</h2>
+  <p class="section-desc reveal">كل لغة لها دور محدد. معاً يبنون أي موقع تتخيله.</p>
+
+  <div class="langs-grid reveal">
+    <!-- HTML Card -->
+    <div class="lang-card" style="--c:#e34f26;cursor:pointer" onclick="openModal('html')">
+      <div class="lang-icon" style="background:#e34f26">HTML</div>
+      <h3>HTML</h3>
+      <p>HyperText Markup Language — هيكل الصفحة وعظامها. كل ما تراه على الويب يبدأ من هنا.</p>
+      <div class="lang-tags">
+        <span class="tag">&#60;div&#62;</span>
+        <span class="tag">&#60;img&#62;</span>
+        <span class="tag">&#60;form&#62;</span>
+        <span class="tag">&#60;video&#62;</span>
+        <span class="tag">&#60;meta&#62;</span>
+        <span class="tag">Semantic</span>
+      </div>
+      <div class="lang-num">01</div>
+      <div style="margin-top:24px;display:flex;align-items:center;gap:8px;color:#e34f26;font-size:13px;font-family:'Fira Code',monospace">
+        <span>اضغط لتعرف أكثر</span><span>←</span>
+      </div>
+    </div>
+
+    <!-- CSS Card -->
+    <div class="lang-card" style="--c:#1572b6;cursor:pointer" onclick="openModal('css')">
+      <div class="lang-icon" style="background:#1572b6">CSS</div>
+      <h3>CSS</h3>
+      <p>Cascading Style Sheets — جمال الصفحة وشكلها. بدون CSS الويب مجرد نص أبيض على أبيض.</p>
+      <div class="lang-tags">
+        <span class="tag">Flexbox</span>
+        <span class="tag">Grid</span>
+        <span class="tag">Animation</span>
+        <span class="tag">Variables</span>
+        <span class="tag">Media Query</span>
+      </div>
+      <div class="lang-num">02</div>
+      <div style="margin-top:24px;display:flex;align-items:center;gap:8px;color:#1572b6;font-size:13px;font-family:'Fira Code',monospace">
+        <span>اضغط لتعرف أكثر</span><span>←</span>
+      </div>
+    </div>
+
+    <!-- JS Card -->
+    <div class="lang-card" style="--c:#f0db4f;cursor:pointer" onclick="openModal('js')">
+      <div class="lang-icon" style="background:#f0db4f;color:#1a1200">JS</div>
+      <h3 style="color:#f0db4f">JavaScript</h3>
+      <p>روح الصفحة وحياتها. يجعل كل شيء تفاعلياً — من الأزرار حتى الألعاب والتطبيقات.</p>
+      <div class="lang-tags">
+        <span class="tag">DOM</span>
+        <span class="tag">Events</span>
+        <span class="tag">Async</span>
+        <span class="tag">API</span>
+        <span class="tag">ES2024</span>
+        <span class="tag">JSON</span>
+      </div>
+      <div class="lang-num">03</div>
+      <div style="margin-top:24px;display:flex;align-items:center;gap:8px;color:#f0db4f;font-size:13px;font-family:'Fira Code',monospace">
+        <span>اضغط لتعرف أكثر</span><span>←</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HTML INFO -->
+<section style="padding-top:0">
+  <div class="info-block reveal">
+    <div class="info-header">
+      <div class="info-icon" style="background:#e34f26">HTML</div>
+      <div class="info-header-text">
+        <h2>كل ما تحتاج تعرفه عن HTML</h2>
+        <p>من العلامات الأساسية حتى HTML5 الحديث</p>
+      </div>
+    </div>
+    <div class="info-body">
+      <div class="info-item" data-num="01">
+        <h4 style="color:#e34f26">هيكل الصفحة الأساسي</h4>
+        <p>كل صفحة HTML تبدأ بـ DOCTYPE ثم عنصر html يحتوي head وbody. الـ head يضم المعلومات الخفية والـ body يضم المحتوى المرئي.</p>
+      </div>
+      <div class="info-item" data-num="02">
+        <h4 style="color:#e34f26">العناصر الدلالية Semantic</h4>
+        <p>HTML5 أضاف عناصر مثل header، nav، main، article، footer. تساعد محركات البحث وتحسن إمكانية الوصول للمعاقين.</p>
+      </div>
+      <div class="info-item" data-num="03">
+        <h4 style="color:#e34f26">النماذج Forms</h4>
+        <p>عنصر form مع input وbutton وtextarea يتيح تفاعل المستخدم مع الموقع. دعم أنواع كثيرة: email، number، date، range.</p>
+      </div>
+      <div class="info-item" data-num="04">
+        <h4 style="color:#e34f26">الوسائط Media</h4>
+        <p>عناصر img وvideo وaudio تدمج الوسائط. srcset يتيح صور متعددة للشاشات المختلفة. loading="lazy" يحسن الأداء.</p>
+      </div>
+    </div>
+    <div class="code-demo">
+      <div class="code-demo-header">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="code-file">index.html</span>
+      </div>
+      <pre><span class="cm">&lt;!-- هيكل صفحة HTML5 الأساسي --&gt;</span>
+<span class="tag-c">&lt;!DOCTYPE</span> <span class="attr">html</span><span class="tag-c">&gt;</span>
+<span class="tag-c">&lt;html</span> <span class="attr">lang</span>=<span class="str">"ar"</span> <span class="attr">dir</span>=<span class="str">"rtl"</span><span class="tag-c">&gt;</span>
+<span class="tag-c">&lt;head&gt;</span>
+  <span class="tag-c">&lt;meta</span> <span class="attr">charset</span>=<span class="str">"UTF-8"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;meta</span> <span class="attr">name</span>=<span class="str">"viewport"</span> <span class="attr">content</span>=<span class="str">"width=device-width, initial-scale=1.0"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;meta</span> <span class="attr">name</span>=<span class="str">"description"</span> <span class="attr">content</span>=<span class="str">"وصف الصفحة لمحركات البحث"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;title&gt;</span>عنوان الصفحة<span class="tag-c">&lt;/title&gt;</span>
+<span class="tag-c">&lt;/head&gt;</span>
+<span class="tag-c">&lt;body&gt;</span>
+  <span class="tag-c">&lt;header&gt;</span>
+    <span class="tag-c">&lt;nav&gt;</span>قائمة التنقل<span class="tag-c">&lt;/nav&gt;</span>
+  <span class="tag-c">&lt;/header&gt;</span>
+  <span class="tag-c">&lt;main&gt;</span>
+    <span class="tag-c">&lt;article&gt;</span>المحتوى الرئيسي<span class="tag-c">&lt;/article&gt;</span>
+  <span class="tag-c">&lt;/main&gt;</span>
+  <span class="tag-c">&lt;footer&gt;</span>التذييل<span class="tag-c">&lt;/footer&gt;</span>
+<span class="tag-c">&lt;/body&gt;</span>
+<span class="tag-c">&lt;/html&gt;</span></pre>
+    </div>
+  </div>
+
+  <!-- CSS INFO -->
+  <div class="info-block reveal" style="margin-top:60px">
+    <div class="info-header">
+      <div class="info-icon" style="background:#1572b6">CSS</div>
+      <div class="info-header-text">
+        <h2>كل ما تحتاج تعرفه عن CSS</h2>
+        <p>من التصميم البسيط حتى الرسوم المتحركة المعقدة</p>
+      </div>
+    </div>
+    <div class="info-body">
+      <div class="info-item" data-num="01">
+        <h4 style="color:#1572b6">Flexbox و Grid</h4>
+        <p>أقوى أدوات التخطيط في CSS. Flexbox للصفوف والأعمدة البسيطة، Grid للتخطيطات المعقدة ثنائية الأبعاد.</p>
+      </div>
+      <div class="info-item" data-num="02">
+        <h4 style="color:#1572b6">متغيرات CSS Custom Properties</h4>
+        <p>عرّف ألوانك وقياساتك مرة واحدة: ‎--primary: #007bff ثم استخدمها: color: var(‎--primary). تغيير المظهر بسطر واحد.</p>
+      </div>
+      <div class="info-item" data-num="03">
+        <h4 style="color:#1572b6">Responsive Design</h4>
+        <p>Media Queries تجعل موقعك يبدو رائعاً على كل الأجهزة. Mobile-first منهجية احترافية: صمم للجوال أولاً ثم وسّع.</p>
+      </div>
+      <div class="info-item" data-num="04">
+        <h4 style="color:#1572b6">الرسوم المتحركة</h4>
+        <p>transition للتأثيرات البسيطة عند التمرير. animation مع @keyframes للحركات المعقدة. transform للتدوير والتكبير والتحريك.</p>
+      </div>
+    </div>
+    <div class="code-demo">
+      <div class="code-demo-header">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="code-file">styles.css</span>
+      </div>
+      <pre><span class="cm">/* متغيرات عامة */</span>
+<span class="sel">:root</span> {
+  <span class="prop">--primary</span>: <span class="val">#1572b6</span>;
+  <span class="prop">--radius</span>: <span class="val">12px</span>;
+}
+
+<span class="cm">/* تخطيط Grid متجاوب */</span>
+<span class="sel">.grid</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="fn">auto-fit</span>, <span class="fn">minmax</span>(<span class="num">300px</span>, <span class="num">1fr</span>));
+  <span class="prop">gap</span>: <span class="num">24px</span>;
+}
+
+<span class="cm">/* Animation رائعة */</span>
+<span class="sel">.card</span> {
+  <span class="prop">transition</span>: <span class="val">transform 0.3s ease, box-shadow 0.3s ease</span>;
+}
+<span class="sel">.card:hover</span> {
+  <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">-8px</span>);
+  <span class="prop">box-shadow</span>: <span class="num">0 20px 60px</span> <span class="fn">rgba</span>(<span class="num">0,0,0,0.2</span>);
+}
+
+<span class="sel">@keyframes</span> <span class="fn">fadeUp</span> {
+  <span class="sel">from</span> { <span class="prop">opacity</span>: <span class="num">0</span>; <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">30px</span>); }
+  <span class="sel">to</span>   { <span class="prop">opacity</span>: <span class="num">1</span>; <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">0</span>); }
+}</pre>
+    </div>
+  </div>
+
+  <!-- JS INFO -->
+  <div class="info-block reveal" style="margin-top:60px">
+    <div class="info-header">
+      <div class="info-icon" style="background:#f0db4f;color:#1a1200">JS</div>
+      <div class="info-header-text">
+        <h2>كل ما تحتاج تعرفه عن JavaScript</h2>
+        <p>من التفاعل البسيط حتى تطبيقات الويب الكاملة</p>
+      </div>
+    </div>
+    <div class="info-body">
+      <div class="info-item" data-num="01">
+        <h4 style="color:#f0db4f">التعامل مع DOM</h4>
+        <p>Document Object Model — شجرة HTML في الذاكرة. querySelector يختار العناصر، addEventListener يستمع للأحداث، innerHTML يغير المحتوى.</p>
+      </div>
+      <div class="info-item" data-num="02">
+        <h4 style="color:#f0db4f">Async والـ Promises</h4>
+        <p>fetch تجلب البيانات من الخوادم. async/await تجعل الكود غير المتزامن يبدو كالمتزامن. Promise.all لتشغيل طلبات متعددة معاً.</p>
+      </div>
+      <div class="info-item" data-num="03">
+        <h4 style="color:#f0db4f">ES2024 الحديث</h4>
+        <p>Arrow functions، Destructuring، Spread operator، Optional chaining، Nullish coalescing — ميزات تجعل الكود أنظف وأقصر وأسرع.</p>
+      </div>
+      <div class="info-item" data-num="04">
+        <h4 style="color:#f0db4f">Local Storage والبيانات</h4>
+        <p>احفظ البيانات في المتصفح بدون سيرفر: localStorage.setItem. اعرض بيانات JSON. تعامل مع المصفوفات بـ map وfilter وreduce.</p>
+      </div>
+    </div>
+    <div class="code-demo">
+      <div class="code-demo-header">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="code-file">app.js</span>
+      </div>
+      <pre><span class="cm">// جلب البيانات من API بشكل احترافي</span>
+<span class="kw">const</span> <span class="fn">fetchData</span> = <span class="kw">async</span> (url) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(url);
+    <span class="kw">if</span> (!response.<span class="fn">ok</span>) <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">`خطأ: ${response.status}`</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> response.<span class="fn">json</span>();
+    <span class="kw">return</span> data;
+  } <span class="kw">catch</span> (error) {
+    console.<span class="fn">error</span>(<span class="str">'فشل الاتصال:'</span>, error);
+  }
+};
+
+<span class="cm">// التفاعل مع DOM</span>
+<span class="kw">const</span> cards = document.<span class="fn">querySelectorAll</span>(<span class="str">'.card'</span>);
+cards.<span class="fn">forEach</span>((card, index) => {
+  card.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () => {
+    card.<span class="fn">classList</span>.<span class="fn">toggle</span>(<span class="str">'active'</span>);
+    <span class="fn">updateStorage</span>(index, card.<span class="fn">classList</span>.<span class="fn">contains</span>(<span class="str">'active'</span>));
+  });
+});</pre>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery" id="gallery">
+  <span class="section-label reveal">// معرض الإلهام</span>
+  <h2 class="section-title reveal">البرمجة فن<br>قبل أن تكون علم</h2>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <div class="img-html" style="height:100%;font-size:120px">&lt;/&gt;</div>
+      <div class="gallery-overlay"><span>HTML — الهيكل الأساسي</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="img-css" style="height:100%">#</div>
+      <div class="gallery-overlay"><span>CSS — الجمال والأناقة</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="img-js" style="height:100%">{ }</div>
+      <div class="gallery-overlay"><span>JavaScript — الحياة والحركة</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="img-web" style="height:100%">🌐</div>
+      <div class="gallery-overlay"><span>الويب — عالم لا حدود له</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="img-code" style="height:100%">⚡</div>
+      <div class="gallery-overlay"><span>الأداء — سرعة فائقة</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section class="timeline" id="timeline">
+  <div class="timeline-line"></div>
+  <span class="section-label reveal">// التاريخ</span>
+  <h2 class="section-title reveal">رحلة الويب<br>عبر الزمن</h2>
+
+  <div class="timeline-items">
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-year">1991</div>
+        <div class="tl-title">ولادة HTML</div>
+        <div class="tl-desc">Tim Berners-Lee اخترع HTML ليتيح مشاركة الوثائق عبر الإنترنت. أول موقع في التاريخ كان مجرد نص وروابط.</div>
+      </div>
+      <div class="tl-dot" style="background:#e34f26;box-shadow:0 0 20px #e34f26"></div>
+      <div class="tl-right"></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-left"></div>
+      <div class="tl-dot" style="background:#1572b6;box-shadow:0 0 20px #1572b6"></div>
+      <div class="tl-right">
+        <div class="tl-year">1996</div>
+        <div class="tl-title">CSS يغير كل شيء</div>
+        <div class="tl-desc">CSS1 صدر وأتاح للمصممين التحكم في شكل الصفحات. انفصلت التصميم عن المحتوى للمرة الأولى.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-year">1995</div>
+        <div class="tl-title">JavaScript في 10 أيام</div>
+        <div class="tl-desc">Brendan Eich أنشأ JavaScript في 10 أيام فقط لـ Netscape. لغة بدأت بسيطة وأصبحت تحكم الإنترنت.</div>
+      </div>
+      <div class="tl-dot" style="background:#f0db4f;box-shadow:0 0 20px #f0db4f"></div>
+      <div class="tl-right"></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-left"></div>
+      <div class="tl-dot"></div>
+      <div class="tl-right">
+        <div class="tl-year">2014</div>
+        <div class="tl-title">ثورة HTML5</div>
+        <div class="tl-desc">HTML5 أضاف video وcanvas وSVG بشكل أصلي. نهاية عصر Flash وبداية الويب الحديث.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-year">2015</div>
+        <div class="tl-title">ES6 — JavaScript الحديث</div>
+        <div class="tl-desc">أكبر تحديث في تاريخ JS: Classes، Modules، Arrow functions، Promises. غيّر طريقة كتابة الكود للأبد.</div>
+      </div>
+      <div class="tl-dot" style="background:#f0db4f;box-shadow:0 0 20px #f0db4f"></div>
+      <div class="tl-right"></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-left"></div>
+      <div class="tl-dot" style="background:#00d4ff;box-shadow:0 0 20px #00d4ff"></div>
+      <div class="tl-right">
+        <div class="tl-year">2024</div>
+        <div class="tl-title">CSS Container Queries</div>
+        <div class="tl-desc">ثورة في التصميم المتجاوب. الآن العناصر تستجيب لحجم حاويتها لا حجم الشاشة. مستقبل CSS وصل.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips" id="tips">
+  <span class="section-label reveal">// نصائح ذهبية</span>
+  <h2 class="section-title reveal">أسرار المحترفين</h2>
+
+  <div class="tips-grid">
+    <div class="tip-card reveal" style="--glow:rgba(227,79,38,0.1)">
+      <span class="tip-emoji">🏗️</span>
+      <h4>HTML: ابدأ بالهيكل</h4>
+      <p>قبل أي تصميم، ارسم هيكل صفحتك. استخدم العناصر الدلالية الصحيحة. محركات البحث وقارئات الشاشة تشكرك.</p>
+    </div>
+    <div class="tip-card reveal" style="--glow:rgba(21,114,182,0.1)">
+      <span class="tip-emoji">📱</span>
+      <h4>CSS: Mobile First دائماً</h4>
+      <p>صمم للجوال أولاً ثم وسّع للشاشات الكبيرة. استخدم rem بدل px. متغيرات CSS تجعل تغيير المظهر سهلاً.</p>
+    </div>
+    <div class="tip-card reveal" style="--glow:rgba(240,219,79,0.1)">
+      <span class="tip-emoji">⚡</span>
+      <h4>JS: الكود النظيف</h4>
+      <p>أسماء متغيرات واضحة. وظائف صغيرة تفعل شيئاً واحداً. تعليقات للأجزاء المعقدة فقط. الكود يُقرأ أكثر مما يُكتب.</p>
+    </div>
+    <div class="tip-card reveal" style="--glow:rgba(0,212,255,0.1)">
+      <span class="tip-emoji">🔍</span>
+      <h4>DevTools صديقك</h4>
+      <p>F12 أقوى أداة عندك. Inspect Element، Console للأخطاء، Network لمراقبة الطلبات، Performance للتحسين.</p>
+    </div>
+    <div class="tip-card reveal" style="--glow:rgba(124,58,237,0.1)">
+      <span class="tip-emoji">📚</span>
+      <h4>MDN مرجعك الأول</h4>
+      <p>developer.mozilla.org أدق وأشمل توثيق للويب. كل ما تريد معرفته عن HTML وCSS وJS موجود هناك مجاناً.</p>
+    </div>
+    <div class="tip-card reveal" style="--glow:rgba(16,185,129,0.1)">
+      <span class="tip-emoji">🚀</span>
+      <h4>ابنِ مشاريع حقيقية</h4>
+      <p>لا شيء يعلمك مثل بناء مشروع فعلي. ابدأ بـ Todo list ثم حاسبة ثم موقع شخصي. كل مشروع يعلمك شيئاً جديداً.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <span class="section-label reveal">// اختبار</span>
+  <h2 class="section-title reveal">اختبر معلوماتك</h2>
+  <p class="section-desc reveal">5 أسئلة سريعة تختبر فهمك لـ HTML وCSS وJavaScript</p>
+
+  <div class="quiz-box reveal">
+    <div class="quiz-header">
+      <h3 id="quiz-title">سؤال البرمجة</h3>
+      <span class="quiz-progress" id="quiz-progress">1 / 5</span>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-q" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <button class="quiz-next" id="quiz-next" onclick="nextQ()">السؤال التالي ←</button>
+      <div class="quiz-score" id="quiz-score"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Code<span>Verse</span></div>
+  <p>تعلم البرمجة خطوة بخطوة. HTML وCSS وJavaScript — ثلاث لغات تفتح لك باب العالم الرقمي.</p>
+  <div class="footer-links">
+    <a href="#langs">اللغات</a>
+    <a href="#gallery">معرض</a>
+    <a href="#timeline">التاريخ</a>
+    <a href="#tips">نصائح</a>
+    <a href="#quiz">اختبار</a>
+  </div>
+  <div class="footer-copy">// بُني بـ HTML + CSS + JavaScript ❤️ — 2024</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-hero">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-badge">
+        <div class="modal-badge-dot"></div>
+        <span id="modal-badge-text"></span>
+      </div>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-subtitle" id="modal-subtitle"></div>
+      <div class="modal-meta">
+        <div class="modal-meta-item">
+          <span class="modal-meta-label">// سنة الإنشاء</span>
+          <span class="modal-meta-val" id="modal-year"></span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="modal-meta-label">// المخترع</span>
+          <span class="modal-meta-val" id="modal-creator"></span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="modal-meta-label">// الإصدار</span>
+          <span class="modal-meta-val" id="modal-version"></span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="modal-meta-label">// الانتشار</span>
+          <span class="modal-meta-val" id="modal-usage"></span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">// أهم المفاهيم</div>
+        <div class="modal-facts" id="modal-facts"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">// الكلمات المفتاحية والأدوات</div>
+        <div class="modal-tags-section" id="modal-tags"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">// مثال كود احترافي</div>
+        <div class="modal-code-wrap">
+          <div class="modal-code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="modal-code-file" id="modal-code-file"></span>
+          </div>
+          <pre id="modal-code-pre"></pre>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">// نصائح ذهبية</div>
+        <div class="modal-tips-list" id="modal-tips"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Modal data
+  const langData = {
+    html: {
+      color: '#e34f26',
+      glow: 'rgba(227,79,38,0.15)',
+      name: 'HTML',
+      full: 'HyperText Markup Language',
+      year: '1991',
+      creator: 'Tim Berners-Lee',
+      version: 'HTML5 (2014)',
+      usage: '99.8% من المواقع',
+      desc: 'HTML هو العمود الفقري لأي صفحة ويب. يحدد هيكل المحتوى من نصوص وصور وروابط وجداول ونماذج. كل ما تراه في المتصفح بدأ كـ HTML.',
+      facts: [
+        { icon: '🏗️', title: 'هيكل الصفحة', body: 'HTML يعرّف العناصر بوسوم (tags) مثل <h1> للعناوين و<p> للفقرات و<div> للأقسام. كل عنصر له معنى محدد.' },
+        { icon: '🔍', title: 'SEO والبحث', body: 'محركات البحث تقرأ HTML لفهم محتوى صفحتك. الاستخدام الصحيح للعناصر الدلالية يرفع ترتيبك في Google.' },
+        { icon: '♿', title: 'إمكانية الوصول', body: 'HTML الصحيح يدعم قارئات الشاشة للمكفوفين. alt للصور، labels للنماذج، aria للعناصر التفاعلية.' },
+        { icon: '📱', title: 'HTML5 الحديث', body: 'HTML5 أضاف <video> و<canvas> و<svg> و<audio> بشكل أصلي بدون Flash. وأضاف Geolocation وLocalStorage API.' }
+      ],
+      tags: ['<!DOCTYPE html>', '<html>', '<head>', '<body>', '<header>', '<nav>', '<main>', '<section>', '<article>', '<aside>', '<footer>', '<div>', '<span>', '<p>', '<h1-h6>', '<a>', '<img>', '<video>', '<form>', '<input>', '<button>', '<table>', '<meta>'],
+      tips: [
+        'استخدم دائماً العناصر الدلالية الصحيحة — <header> بدل <div id="header">',
+        'أضف alt لكل صورة حتى لو فارغة alt="" للصور الزخرفية',
+        'تحقق من صحة كودك على validator.w3.org',
+        'استخدم loading="lazy" على الصور لتسريع التحميل',
+        'اكتب HTML نظيفاً ومنظماً — المسافات البادئة مهمة للقراءة'
+      ],
+      code: `<span class="cm">&lt;!-- صفحة HTML5 احترافية --&gt;</span>
+<span class="tag-c">&lt;!DOCTYPE</span> <span class="attr">html</span><span class="tag-c">&gt;</span>
+<span class="tag-c">&lt;html</span> <span class="attr">lang</span>=<span class="str">"ar"</span> <span class="attr">dir</span>=<span class="str">"rtl"</span><span class="tag-c">&gt;</span>
+<span class="tag-c">&lt;head&gt;</span>
+  <span class="tag-c">&lt;meta</span> <span class="attr">charset</span>=<span class="str">"UTF-8"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;meta</span> <span class="attr">name</span>=<span class="str">"viewport"</span> <span class="attr">content</span>=<span class="str">"width=device-width, initial-scale=1"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;title&gt;</span>موقعي الرائع<span class="tag-c">&lt;/title&gt;</span>
+<span class="tag-c">&lt;/head&gt;</span>
+<span class="tag-c">&lt;body&gt;</span>
+  <span class="tag-c">&lt;header&gt;</span>
+    <span class="tag-c">&lt;nav&gt;</span>
+      <span class="tag-c">&lt;a</span> <span class="attr">href</span>=<span class="str">"/"</span><span class="tag-c">&gt;</span>الرئيسية<span class="tag-c">&lt;/a&gt;</span>
+    <span class="tag-c">&lt;/nav&gt;</span>
+  <span class="tag-c">&lt;/header&gt;</span>
+  <span class="tag-c">&lt;main&gt;</span>
+    <span class="tag-c">&lt;article&gt;</span>
+      <span class="tag-c">&lt;h1&gt;</span>مرحباً بالعالم<span class="tag-c">&lt;/h1&gt;</span>
+      <span class="tag-c">&lt;p&gt;</span>هذا محتوى مقالتي الأولى.<span class="tag-c">&lt;/p&gt;</span>
+      <span class="tag-c">&lt;img</span> <span class="attr">src</span>=<span class="str">"hero.jpg"</span> <span class="attr">alt</span>=<span class="str">"صورة رئيسية"</span> <span class="attr">loading</span>=<span class="str">"lazy"</span><span class="tag-c">&gt;</span>
+    <span class="tag-c">&lt;/article&gt;</span>
+  <span class="tag-c">&lt;/main&gt;</span>
+  <span class="tag-c">&lt;footer&gt;</span>جميع الحقوق محفوظة 2024<span class="tag-c">&lt;/footer&gt;</span>
+<span class="tag-c">&lt;/body&gt;</span>
+<span class="tag-c">&lt;/html&gt;</span>`,
+      file: 'index.html'
+    },
+    css: {
+      color: '#1572b6',
+      glow: 'rgba(21,114,182,0.15)',
+      name: 'CSS',
+      full: 'Cascading Style Sheets',
+      year: '1996',
+      creator: 'Håkon Wium Lie',
+      version: 'CSS3 + جديد 2024',
+      usage: '99.9% من المواقع',
+      desc: 'CSS يحول الهيكل الجاف لـ HTML إلى تصاميم بصرية مذهلة. يتحكم في الألوان والخطوط والمسافات والتخطيطات والرسوم المتحركة وكل ما يتعلق بالمظهر.',
+      facts: [
+        { icon: '🎨', title: 'الألوان والخطوط', body: 'CSS يتيح ملايين الألوان بـ hex وrgb وhsl. Google Fonts تضيف آلاف الخطوط المجانية. متغيرات CSS تحفظ الألوان مركزياً.' },
+        { icon: '📐', title: 'Flexbox و Grid', body: 'Flexbox للتخطيطات أحادية الاتجاه (صف أو عمود). Grid ثنائي الأبعاد لتخطيطات الصفحة الكاملة. معاً لا يوجد تخطيط مستحيل.' },
+        { icon: '✨', title: 'الرسوم المتحركة', body: 'transition للتأثيرات عند التمرير. @keyframes لحركات معقدة. animation-duration وdelay وiteration للتحكم الكامل.' },
+        { icon: '📱', title: 'Responsive Design', body: 'Media Queries تجعل موقعك يبدو رائعاً على كل الأجهزة. @media (max-width: 768px) للجوال. container queries الأحدث منها.' }
+      ],
+      tags: ['selector', 'color', 'background', 'margin', 'padding', 'border', 'display:flex', 'display:grid', 'position', 'transform', 'transition', 'animation', '@keyframes', '@media', 'var(--x)', ':hover', ':root', 'z-index', 'opacity', 'font-family', 'box-shadow', 'border-radius', 'overflow'],
+      tips: [
+        'استخدم CSS Variables (:root) لحفظ ألوانك وقياساتك — سهّل التغيير لاحقاً',
+        'Mobile First: ابدأ بتصميم الجوال ثم استخدم @media للشاشات الكبيرة',
+        'تجنب !important إلا في حالات الضرورة القصوى — دليل على مشكلة في الهيكل',
+        'استخدم gap في Flexbox وGrid بدل margin للتباعد بين العناصر',
+        'BEM (Block__Element--Modifier) منهجية لتسمية classes تجعل CSS قابلاً للصيانة'
+      ],
+      code: `<span class="cm">/* CSS احترافي منظم */</span>
+<span class="sel">:root</span> {
+  <span class="prop">--primary</span>: <span class="val">#1572b6</span>;
+  <span class="prop">--dark</span>:    <span class="val">#050810</span>;
+  <span class="prop">--radius</span>: <span class="val">12px</span>;
+  <span class="prop">--shadow</span>: <span class="val">0 20px 60px rgba(0,0,0,0.2)</span>;
+}
+
+<span class="sel">.container</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="fn">auto-fit</span>, <span class="fn">minmax</span>(<span class="num">280px</span>, <span class="num">1fr</span>));
+  <span class="prop">gap</span>: <span class="num">24px</span>;
+  <span class="prop">padding</span>: <span class="num">40px</span>;
+}
+
+<span class="sel">.card</span> {
+  <span class="prop">background</span>: <span class="val">white</span>;
+  <span class="prop">border-radius</span>: <span class="val">var(--radius)</span>;
+  <span class="prop">padding</span>: <span class="num">32px</span>;
+  <span class="prop">transition</span>: <span class="val">transform 0.3s ease, box-shadow 0.3s ease</span>;
+}
+
+<span class="sel">.card:hover</span> {
+  <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">-8px</span>);
+  <span class="prop">box-shadow</span>: <span class="val">var(--shadow)</span>;
+}
+
+<span class="sel">@media (max-width: 768px)</span> {
+  <span class="sel">.container</span> { <span class="prop">padding</span>: <span class="num">16px</span>; }
+}`,
+      file: 'styles.css'
+    },
+    js: {
+      color: '#f0db4f',
+      glow: 'rgba(240,219,79,0.12)',
+      name: 'JavaScript',
+      full: 'JavaScript — لغة الويب التفاعلية',
+      year: '1995',
+      creator: 'Brendan Eich',
+      version: 'ES2024',
+      usage: '98.8% من المواقع',
+      desc: 'JavaScript يحوّل المواقع الساكنة إلى تطبيقات حية. يستجيب لأفعال المستخدم ويجلب البيانات ويغير الصفحة بدون إعادة تحميل. من أكثر اللغات استخداماً في العالم.',
+      facts: [
+        { icon: '🎯', title: 'التعامل مع DOM', body: 'document.querySelector يختار أي عنصر. innerHTML يغير المحتوى. classList.add/remove يضيف/يحذف classes. addEventListener يستمع لأي حدث.' },
+        { icon: '🔄', title: 'Async والـ Promises', body: 'fetch() تجلب بيانات من APIs. async/await يجعل الكود غير المتزامن يبدو متزامناً. try/catch للتعامل مع الأخطاء بأمان.' },
+        { icon: '📦', title: 'ES2024 الحديث', body: 'Arrow functions، Destructuring، Spread، Optional Chaining (?.)، Nullish Coalescing (??)، Template Literals، Modules — الكود أقصر وأوضح.' },
+        { icon: '💾', title: 'تخزين البيانات', body: 'localStorage يحفظ البيانات بين الجلسات. sessionStorage مؤقت. JSON.stringify وparse للتحويل. IndexedDB لقواعد البيانات الكبيرة.' }
+      ],
+      tags: ['const/let', 'arrow fn', 'querySelector', 'addEventListener', 'fetch()', 'async/await', 'Promise', 'Array.map()', 'filter()', 'reduce()', 'forEach()', 'JSON', 'localStorage', 'setTimeout', 'setInterval', 'class', 'module', 'import/export', 'spread ...', 'destructuring', 'template literal', 'optional chaining', 'try/catch'],
+      tips: [
+        'استخدم const دائماً، let فقط لو ستغير القيمة، لا تستخدم var أبداً',
+        'تجنب المقارنة بـ == واستخدم === دائماً لتجنب المفاجآت',
+        'تعلم Array methods: map وfilter وreduce — تغنيك عن loops كثيرة',
+        'Console.log صديقك للـ debugging — لكن احذف منها قبل النشر',
+        'تعلم الـ DevTools بعمق — Network وSources وPerformance كنوز مخفية'
+      ],
+      code: `<span class="cm">// JavaScript حديث — ES2024</span>
+<span class="kw">const</span> <span class="fn">fetchPosts</span> = <span class="kw">async</span> () => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'https://api.example.com/posts'</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+
+    <span class="cm">// Destructuring + Optional Chaining</span>
+    <span class="kw">const</span> titles = data.<span class="fn">posts</span>
+      ?.<span class="fn">filter</span>(p => p.<span class="fn">published</span>)
+      .<span class="fn">map</span>(({ id, title, author }) => ({
+        id,
+        title: title.<span class="fn">trim</span>(),
+        author: author ?? <span class="str">'مجهول'</span>
+      }));
+
+    <span class="cm">// تحديث DOM</span>
+    <span class="kw">const</span> list = document.<span class="fn">querySelector</span>(<span class="str">'#posts'</span>);
+    list.<span class="fn">innerHTML</span> = titles
+      .<span class="fn">map</span>(p => <span class="str">\`&lt;li data-id="\${p.id}"&gt;\${p.title}&lt;/li&gt;\`</span>)
+      .<span class="fn">join</span>(<span class="str">''</span>);
+
+  } <span class="kw">catch</span> (err) {
+    console.<span class="fn">error</span>(<span class="str">'خطأ:'</span>, err.<span class="fn">message</span>);
+  }
+};
+
+<span class="fn">fetchPosts</span>();`,
+      file: 'app.js'
+    }
+  };
+
+  function openModal(lang) {
+    const d = langData[lang];
+    const ov = document.getElementById('modal-overlay');
+    document.documentElement.style.setProperty('--modal-color', d.color);
+    document.documentElement.style.setProperty('--modal-glow', d.glow);
+    ov.style.setProperty('--modal-color', d.color);
+
+    document.getElementById('modal-badge-text').textContent = d.name + ' — ' + d.full;
+    document.getElementById('modal-title').textContent = d.name;
+    document.getElementById('modal-subtitle').textContent = d.desc;
+    document.getElementById('modal-year').textContent = d.year;
+    document.getElementById('modal-creator').textContent = d.creator;
+    document.getElementById('modal-version').textContent = d.version;
+    document.getElementById('modal-usage').textContent = d.usage;
+
+    document.getElementById('modal-facts').innerHTML = d.facts.map(f => `
+      <div class="modal-fact">
+        <span class="modal-fact-icon">${f.icon}</span>
+        <h5>${f.title}</h5>
+        <p>${f.body}</p>
+      </div>`).join('');
+
+    document.getElementById('modal-tags').innerHTML = d.tags.map(t =>
+      `<span class="modal-tag">${t}</span>`).join('');
+
+    document.getElementById('modal-code-pre').innerHTML = d.code;
+    document.getElementById('modal-code-file').textContent = d.file;
+
+    document.getElementById('modal-tips').innerHTML = d.tips.map((t, i) => `
+      <div class="modal-tip">
+        <div class="modal-tip-num">${String(i+1).padStart(2,'0')}</div>
+        <p>${t}</p>
+      </div>`).join('');
+
+    ov.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.querySelector('.modal').scrollTop = 0;
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 150; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px;height:${size}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      --d:${Math.random()*4+2}s;
+      animation-delay:${Math.random()*5}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursor-trail');
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = (mx - 6) + 'px';
+    cursor.style.top = (my - 6) + 'px';
+  });
+  setInterval(() => {
+    tx += (mx - tx) * 0.15;
+    ty += (my - ty) *.15;
+    trail.style.left = (tx - 18) + 'px';
+    trail.style.top = (ty - 18) + 'px';
+  }, 16);
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Counter animation
+  const counters = document.querySelectorAll('.stat-num');
+  const cObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = Math.round(current);
+          if (current >= target) clearInterval(timer);
+        }, 25);
+        cObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => cObs.observe(c));
+
+  // Quiz
+  const questions = [
+    {
+      q: "ما هو الغرض الرئيسي من وسم <meta charset=\"UTF-8\"> في HTML؟",
+      opts: ["تحديد لغة الصفحة", "تحديد ترميز النص لدعم جميع اللغات", "إخفاء محتوى الصفحة", "تحديد حجم الخط"],
+      ans: 1,
+      exp: "UTF-8 هو معيار الترميز الأشمل يدعم العربية وكل لغات العالم والرموز الخاصة."
+    },
+    {
+      q: "في CSS، ما الفرق بين display: flex وdisplay: grid؟",
+      opts: [
+        "لا فرق بينهما تماماً",
+        "flex للمحاذاة أحادية الاتجاه، grid لتخطيطات ثنائية الأبعاد",
+        "grid أسرع دائماً من flex",
+        "flex للألوان، grid للتخطيط"
+      ],
+      ans: 1,
+      exp: "Flexbox ممتاز لصف أو عمود واحد، بينما Grid يتحكم في الصفوف والأعمدة معاً."
+    },
+    {
+      q: "ما الذي يفعله هذا الكود: document.querySelector('.btn').addEventListener('click', fn)?",
+      opts: [
+        "يحذف الزر من الصفحة",
+        "يضيف حدث ضغط على أول عنصر بكلاس btn",
+        "يغير لون الزر",
+        "يرسل بيانات للسيرفر"
+      ],
+      ans: 1,
+      exp: "querySelector يختار أول عنصر، addEventListener('click') يستمع لحدث الضغط ويشغل الدالة fn."
+    },
+    {
+      q: "ما هو الناتج الصحيح لـ: console.log(typeof null)?",
+      opts: ["'null'", "'undefined'", "'object'", "'boolean'"],
+      ans: 2,
+      exp: "هذا خطأ تاريخي مشهور في JavaScript! typeof null يعطي 'object' رغم أن null ليس كائناً."
+    },
+    {
+      q: "في CSS، ما المقصود بـ 'Specificity' (الخصوصية)؟",
+      opts: [
+        "سرعة تحميل الصفحة",
+        "نظام لتحديد أي قاعدة CSS تُطبَّق عند التعارض",
+        "نوع الخط المستخدم",
+        "حجم ملف CSS"
+      ],
+      ans: 1,
+      exp: "Specificity هرم أولويات: inline style > id > class > element. القاعدة الأعلى خصوصية تفوز."
+    }
+  ];
+
+  let qIndex = 0, score = 0, answered = false;
+
+  function loadQ() {
+    const q = questions[qIndex];
+    document.getElementById('quiz-title').textContent = `سؤال ${qIndex + 1}`;
+    document.getElementById('quiz-progress').textContent = `${qIndex + 1} / ${questions.length}`;
+    document.getElementById('quiz-q').textContent = q.q;
+    const opts = document.getElementById('quiz-opts');
+    opts.innerHTML = '';
+    q.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.onclick = () => answer(i);
+      opts.appendChild(btn);
+    });
+    document.getElementById('quiz-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-feedback').textContent = '';
+    document.getElementById('quiz-next').style.display = 'none';
+    document.getElementById('quiz-score').style.display = 'none';
+    answered = false;
+  }
+
+  function answer(i) {
+    if (answered) return;
+    answered = true;
+    const q = questions[qIndex];
+    const opts = document.querySelectorAll('.quiz-opt');
+    opts[i].classList.add(i === q.ans ? 'correct' : 'wrong');
+    if (i !== q.ans) opts[q.ans].classList.add('correct');
+    opts.forEach(o => o.style.pointerEvents = 'none');
+    const fb = document.getElementById('quiz-feedback');
+    if (i === q.ans) {
+      score++;
+      fb.className = 'quiz-feedback show ok';
+      fb.textContent = '✓ صحيح! ' + q.exp;
+    } else {
+      fb.className = 'quiz-feedback show fail';
+      fb.textContent = '✗ خطأ. ' + q.exp;
+    }
+    const nxt = document.getElementById('quiz-next');
+    nxt.style.display = 'inline-block';
+    if (qIndex === questions.length - 1) nxt.textContent = 'اعرض النتيجة 🏆';
+  }
+
+  function nextQ() {
+    qIndex++;
+    if (qIndex >= questions.length) {
+      document.getElementById('quiz-q').textContent = `انتهى الاختبار! 🎉`;
+      document.getElementById('quiz-opts').innerHTML = '';
+      document.getElementById('quiz-feedback').className = 'quiz-feedback';
+      document.getElementById('quiz-next').style.display = 'none';
+      const sc = document.getElementById('quiz-score');
+      sc.style.display = 'block';
+      const pct = Math.round((score / questions.length) * 100);
+      sc.innerHTML = `نتيجتك: ${score} / ${questions.length} — ${pct}% ${pct >= 80 ? '🏆 ممتاز!' : pct >= 60 ? '👍 جيد!' : '📚 راجع الدرس مجدداً'}`;
+      return;
+    }
+    loadQ();
+  }
+
+  loadQ();
+</script>
+</body>
+</html>
